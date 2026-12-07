@@ -85,9 +85,10 @@ h4:not(.h5), .h4 {
 h5, .h5 {
     font-weight: bold;
 }
-/* Running text at most about 70 characters per line (About, How to contribute; tool pages in sections 11 and 14) */
+/* Running text 15 px, at most about 80 characters per line (About, How to contribute; tool pages in sections 11 and 14) */
 .text-page {
-    max-width: 440px;
+    font-size: 15px;
+    max-width: 540px;
 }
 /* Site name and subtitle on the table tab */
 .site-name {
@@ -457,7 +458,8 @@ details[open] > summary::before {
 /* Main sections collapse and are separated by a line; sub-sections are always shown, indented with a guide line */
 #tool_details {
     container-type: inline-size; /* The side-by-side layout (section 14) depends on the width of the description. */
-    max-width: 900px; /* Wide enough for the side-by-side layout (section 14), each side about 70 characters per line. */
+    font-size: 15px;
+    max-width: 1095px; /* Wide enough for the side-by-side layout (section 14), each side about 80 characters per line. */
 }
 #tool_details > details,
 .about > details {
@@ -467,12 +469,12 @@ details[open] > summary::before {
 #tool_details > details > summary h3,
 .about > details > summary h3,
 .about > h3 {
-    font-size: 20px;
+    font-size: 21px;
     margin: 0 0 10px;
 }
 /* About tab: the questions in "Scope of Tools" look like tool-page sub-sections */
 .about details details > summary h4 {
-    font-size: 16px;
+    font-size: 17px;
     margin: 0 0 8px;
 }
 #tool_details .sub,
@@ -487,10 +489,10 @@ details[open] > summary::before {
     margin: 0 0 8px;
 }
 #tool_details .sub > h4 {
-    font-size: 16px;
+    font-size: 17px;
 }
 #tool_details .sub > h5 {
-    font-size: 15px;
+    font-size: 16px;
 }
 
 /* --- 12. Debugging --- */
@@ -522,14 +524,14 @@ details[open] > summary::before {
 .expl {
     margin-bottom: 10px;
     color: #555;
-    font-size: 13px;
+    font-size: 14px;
 }
-/* About 70 characters per line, also when the explanation sits below the tool's information */
+/* About 80 characters per line, also when the explanation sits below the tool's information */
 #tool_details .values {
-    max-width: 430px;
+    max-width: 530px;
 }
 #tool_details .expl {
-    max-width: 420px; /* 13 px text plus the box's padding */
+    max-width: 515px; /* 14 px text plus the box's padding */
 }
 .expl::before,
 .info-box::before {
@@ -554,10 +556,14 @@ details[open] > summary::before {
 }
 /* Wide descriptions: explanation to the right, its column the same width at every level so the notes line up.
    Narrower (phones, small windows): explanation below the tool's information. */
-@container (min-width: 900px) {
+@container (min-width: 1095px) {
+    /* Intro box as wide as the tool's information and the explanation together */
+    #tool_details > .expl {
+        max-width: none;
+    }
     #tool_details .side {
         display: grid;
-        grid-template-columns: minmax(0, 1fr) 420px;
+        grid-template-columns: minmax(0, 1fr) 515px;
         gap: 24px;
         align-items: start;
         margin-bottom: 10px;
