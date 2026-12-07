@@ -85,10 +85,10 @@ h4:not(.h5), .h4 {
 h5, .h5 {
     font-weight: bold;
 }
-/* Running text 15 px, at most about 80 characters per line (About, How to contribute; tool pages in sections 11 and 14) */
+/* Running text 15 px (About, How to contribute; tool pages in sections 11 and 14): about 85 characters per line here, 80 on tool pages */
 .text-page {
     font-size: 15px;
-    max-width: 540px;
+    max-width: 565px;
 }
 /* Site name and subtitle on the table tab */
 .site-name {
