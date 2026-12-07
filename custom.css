@@ -85,6 +85,10 @@ h4:not(.h5), .h4 {
 h5, .h5 {
     font-weight: bold;
 }
+/* Running text at most about 70 characters per line (About, How to contribute; tool pages in sections 11 and 14) */
+.text-page {
+    max-width: 440px;
+}
 /* Site name and subtitle on the table tab */
 .site-name {
     font-size: 34px;
@@ -250,6 +254,8 @@ a {
 }
 #reset-filters {
     margin-bottom: 20px; /* Space between the filters and the download buttons. */
+    max-width: 100%; /* Never wider than the sidebar; */
+    white-space: normal; /* the text wraps instead (window 992 to about 1085 px). */
 }
 @media (min-width: 992px) {
     .row > .col-sm-2 {
@@ -382,37 +388,53 @@ a {
     color: #333;
 }
 
-/* Download button */
+/* Download buttons: one Bootstrap button group under the "Downloads (CSV)" label */
+.download-label {
+    margin-bottom: 5px; /* Same as the filter labels. */
+}
+.download-group {
+    display: flex; /* Both parts share the sidebar width equally. */
+}
+.download-group > .btn {
+    flex: 1 1 0;
+    background-color: white;
+    color: black;
+    border: none;
+    padding: 10px 12px;
+    font-weight: bold;
+}
+.download-group > .btn + .btn {
+    margin-left: 0;
+    border-left: 1px solid #E2EAF4; /* Line between the parts, in the sidebar color. */
+}
+.download-group > .btn:hover {
+    background-color: #D20064; /* Pink on hover. */
+    color: white;
+}
 #downloadCSV {
-  background-color: white;
-  color: black;
-  border: none;
-  border-radius: 8px;
-  padding: 10px 20px;
-  font-weight: bold;
-  margin-top: 20px;
-  cursor: pointer;
+    border-radius: 8px 0 0 8px; /* Rounded outer corners only. */
 }
-
-#downloadCSV:hover {
-  background-color: #D20064;  /* Pink on hover */
-  color: white;
-}
-
 #downloadRAW {
-  background-color: white;
-  color: black;
-  border: none;
-  border-radius: 8px;
-  padding: 10px 20px;
-  font-weight: bold;
-  margin-top: 20px;
-  cursor: pointer;
+    border-radius: 0 8px 8px 0;
 }
-
-#downloadRAW:hover {
-  background-color: #D20064;  /* Pink on hover */
-  color: white;
+/* Sidebar too narrow for both parts side by side (window 992 to 1439 px): parts on top of each other */
+@media (min-width: 992px) and (max-width: 1439px) {
+    .download-group {
+        flex-direction: column;
+    }
+    .download-group > .btn {
+        padding: 10px 8px; /* "Raw data" fits the 95 px sidebar at 992 px. */
+    }
+    .download-group > .btn + .btn {
+        border-left: none;
+        border-top: 1px solid #E2EAF4;
+    }
+    #downloadCSV {
+        border-radius: 8px 8px 0 0;
+    }
+    #downloadRAW {
+        border-radius: 0 0 8px 8px;
+    }
 }
 
 /* --- 11. Details/Summary --- */
@@ -435,6 +457,7 @@ details[open] > summary::before {
 /* Main sections collapse and are separated by a line; sub-sections are always shown, indented with a guide line */
 #tool_details {
     container-type: inline-size; /* The side-by-side layout (section 14) depends on the width of the description. */
+    max-width: 900px; /* Wide enough for the side-by-side layout (section 14), each side about 70 characters per line. */
 }
 #tool_details > details,
 .about > details {
@@ -501,6 +524,13 @@ details[open] > summary::before {
     color: #555;
     font-size: 13px;
 }
+/* About 70 characters per line, also when the explanation sits below the tool's information */
+#tool_details .values {
+    max-width: 430px;
+}
+#tool_details .expl {
+    max-width: 420px; /* 13 px text plus the box's padding */
+}
 .expl::before,
 .info-box::before {
     content: "\f05a"; /* Font Awesome "circle-info" */
@@ -527,7 +557,7 @@ details[open] > summary::before {
 @container (min-width: 900px) {
     #tool_details .side {
         display: grid;
-        grid-template-columns: minmax(0, 1fr) 54cqw;
+        grid-template-columns: minmax(0, 1fr) 420px;
         gap: 24px;
         align-items: start;
         margin-bottom: 10px;
