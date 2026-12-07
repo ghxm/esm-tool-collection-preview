@@ -436,15 +436,24 @@ details[open] > summary::before {
 #tool_details {
     container-type: inline-size; /* The side-by-side layout (section 14) depends on the width of the description. */
 }
-#tool_details > details {
+#tool_details > details,
+.about > details {
     border-top: 1px solid #e3e3e3;
     padding: 14px 0 6px;
 }
-#tool_details > details > summary h3 {
+#tool_details > details > summary h3,
+.about > details > summary h3,
+.about > h3 {
     font-size: 20px;
     margin: 0 0 10px;
 }
-#tool_details .sub {
+/* About tab: the questions in "Scope of Tools" look like tool-page sub-sections */
+.about details details > summary h4 {
+    font-size: 16px;
+    margin: 0 0 8px;
+}
+#tool_details .sub,
+.about details details {
     margin: 16px 0 4px 6px;
     padding-left: 20px;
     border-left: 2px solid #e4d9ea;
