@@ -212,6 +212,16 @@ a {
     box-shadow: inset 0 1px 1px rgba(0, 0, 0, 0.05); /* Slight inner shadow. */
 	border-radius: 5px; 
 }
+/* Section headings "Filters" and "Downloads (CSV)": bold, otherwise like the filter labels */
+.sidebar-heading {
+    font-size: 14px;
+    line-height: inherit;
+    color: inherit;
+    margin: 0 0 5px;
+}
+.filters-heading {
+    margin-bottom: 10px; /* Apart from the first filter label. */
+}
 #reset-filters {
     margin-bottom: 20px; /* Space between the filters and the download buttons. */
     max-width: 100%; /* Never wider than the sidebar; */
@@ -251,6 +261,9 @@ a {
     }
     #filter-box:not(.filters-open) #filter-panel {
         display: none;
+    }
+    .filters-heading {
+        display: none; /* The "Filters" button names the panel. */
     }
     /* Phones: the tabs are one row of bordered buttons that can be swiped sideways */
     .nav-tabs {
@@ -348,10 +361,7 @@ a {
     color: #333;
 }
 
-/* Download buttons: one Bootstrap button group under the "Downloads (CSV)" label */
-.download-label {
-    margin-bottom: 5px; /* Same as the filter labels. */
-}
+/* Download buttons: one Bootstrap button group under the "Downloads (CSV)" heading (section 7) */
 .download-group {
     display: flex; /* Both parts share the sidebar width equally. */
 }
@@ -401,7 +411,7 @@ a {
 details summary {
     cursor: pointer;
     display: flex;
-    align-items: center;
+    align-items: baseline; /* Arrow on the heading's baseline (centering includes the heading's bottom margin). */
 }
 details summary::before {
     content: '▶';
