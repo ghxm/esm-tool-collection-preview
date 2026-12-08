@@ -31,6 +31,10 @@ h2 {
   font: "Cabin Bold";
   font-weight: bold;
 }
+/* Tool page title: "Detailed Tool Information:" in regular weight, the tool name bold */
+.title-prefix {
+  font-weight: normal;
+}
 
 h3:not(.h4), .h3 {
   color: #D20064;
@@ -225,7 +229,16 @@ a {
 #reset-filters {
     margin-bottom: 20px; /* Space between the filters and the download buttons. */
     max-width: 100%; /* Never wider than the sidebar; */
-    white-space: normal; /* the text wraps instead (window 992 to about 1085 px). */
+    white-space: normal; /* the text wraps instead. */
+}
+/* Window 992 to 1199 px: sidebar a fifth of the width instead of a sixth (which leaves only 95 to 130 px for the filters) */
+@media (min-width: 992px) and (max-width: 1199px) {
+    .row > .col-sm-2 {
+        width: 20%;
+    }
+    .row > .col-sm-10 {
+        width: 80%;
+    }
 }
 @media (min-width: 992px) {
     .row > .col-sm-2 {
@@ -392,7 +405,7 @@ a {
         flex-direction: column;
     }
     .download-group > .btn {
-        padding: 10px 8px; /* "Raw data" fits the 95 px sidebar at 992 px. */
+        padding: 10px 8px; /* "Raw data" fits the 128 px sidebar at 992 px. */
     }
     .download-group > .btn + .btn {
         border-left: none;
