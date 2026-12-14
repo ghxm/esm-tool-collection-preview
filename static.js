@@ -9,7 +9,8 @@ var TAB_ADDRESSES = {
   'Detailed Tool Information': 'details',
   'Database Statistics': 'statistics',
   'About this Tool Collection': 'about',
-  'How to contribute': 'contribute'
+  'How to contribute': 'contribute',
+  'Imprint': 'imprint'
 };
 var PAGE_TITLE = document.title;
 var shownTool = null; // template of the tool in the details tab, kept for this visit only (nothing is stored in the browser)

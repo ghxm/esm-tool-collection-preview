@@ -201,6 +201,10 @@ label {
 .nav-tabs:not(.has-tool) > li:has(> a[data-value="Detailed Tool Information"]) {
     display: none;
 }
+/* "Imprint" tab: not in the tab row, reached from the footer */
+.nav-tabs > li:has(> a[data-value="Imprint"]) {
+    display: none;
+}
 a {
     color: #642878; /* Link color. */
     text-decoration: none; /* Remove underline from links. */
@@ -365,6 +369,9 @@ a {
 }
 .footer-link:hover, .footer-link:focus {
     color: white;
+}
+.footer-link-left {
+    float: none;
 }
 
 /* --- 10. Badges --- */
