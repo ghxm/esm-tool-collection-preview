@@ -13,6 +13,7 @@ var TAB_ADDRESSES = {
   'Imprint': 'imprint'
 };
 var PAGE_TITLE = document.title;
+var SITE_NAME = 'EMAtrix'; // follows the tool name in the title of a tool page
 var shownTool = null; // template of the tool in the details tab, kept for this visit only (nothing is stored in the browser)
 var applying = false; // true while the page follows the web address
 
@@ -70,7 +71,7 @@ function applyAddress() {
     active.scrollIntoView({ block: 'nearest', inline: 'center' }); // tab row on phones scrolls sideways
     fadeTabEdges();
   }
-  document.title = tab === DETAILS_TAB && shownTool ? shownTool.getAttribute('data-tool-name') + ' – ' + PAGE_TITLE : PAGE_TITLE;
+  document.title = tab === DETAILS_TAB && shownTool ? shownTool.getAttribute('data-tool-name') + ' | ' + SITE_NAME : PAGE_TITLE;
   var saved = history.state && history.state.scrollY;
   var tabsTop = document.querySelector('.nav-tabs').getBoundingClientRect().top + window.scrollY;
   window.scrollTo(0, saved != null ? saved : Math.max(0, tabsTop - 30)); // 30 px, as the page's top margin
