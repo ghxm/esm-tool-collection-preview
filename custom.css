@@ -426,6 +426,26 @@ a {
         border-radius: 0 0 8px 8px;
     }
 }
+/* One download button for codebook beneath data download buttons */
+.download-single {
+  display: block;
+  width: 100%;
+  padding: 10px 8px;
+  margin-left: 0;
+  margin-right: auto;
+  border-radius: 8px;
+  box-shadow: none;
+  border: none;
+  }
+.download-single > .btn:hover {
+    background-color: #D20064; /* Pink on hover. */
+    color: white;
+}
+
+@media (max-width: 767px) {
+    .download-single {
+        font-size: 0.9em; /* Smaller font on narrow screens. */
+    }
 
 /* --- 11. Details/Summary --- */
 /* Controls collapsing and expanding content on the Detailed Tool Description page */
